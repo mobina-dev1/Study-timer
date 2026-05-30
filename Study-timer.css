@@ -1,0 +1,285 @@
+html{
+    margin: 0;
+    height: 100%;
+}
+body{
+    background-image: url(Pictures/PurpleBackground.png);
+    background-size: cover;
+    user-select: none;
+    margin: 0;
+    height: 100%;
+}
+.timer{
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+    color: #7300ba;
+}
+.timer h1{
+    font-size: 220px;
+    font-weight: 600;
+    margin: 0;
+}
+.ButtonsTimerDiv{
+    display: flex;
+    margin-top: 15px;
+    gap: 25px;
+    justify-content: center;
+}
+.timer button{
+    font-family: 'Quicksand', sans-serif;
+    background-color: #cfa5f8;
+    border: 1px solid #7300ba;
+    font-size: 25px;
+    padding: 10px 20px;
+    border-radius: 7px;
+}
+.timer-inputs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+.timer-inputs input {
+    width: 70px;
+    padding: 10px;
+    font-size: 22px;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid #8a1bd6;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-family: 'Quicksand', sans-serif;
+}
+.timer-inputs input[type=number]::-webkit-inner-spin-button,
+.timer-inputs input[type=number]::-webkit-outer-spin-button{
+    -webkit-appearance: none;
+}
+.timer-inputs span {
+    font-size: 30px;
+    font-weight: bold;
+    color: #7300ba;
+}
+.RainSoundButton{
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background-color: #e2cafa;
+    padding: 10px;
+    border: 1px solid #8a1bd6;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 4px 4px 9px rgba(0, 0, 0, 0.5),
+    3px 3px 6px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(203, 165, 248, 0.5),
+    inset 0 2px 6px rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+}
+.RainSoundButton:active{
+    transform: translateY(5px);
+    box-shadow: 
+        2px 2px 5px rgba(0,0,0,0.4),
+        1px 1px 3px rgba(0,0,0,0.2),
+        0 0 10px rgba(203,165,248,0.3),
+        inset 0 1px 3px rgba(255,255,255,0.2);
+}
+.clock{
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    display: flex;
+    align-items: flex-end;
+}
+.clock h2{
+    font-size: 40px;
+    color: #54008a;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    margin: 0;
+}
+.Am-Pm{
+    font-size: 20px;
+    color: #54008a;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    margin: 0;
+}
+.OpenPanel-btn{
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    background-color: #e2cafa;
+    padding: 10px;
+    border: 1px solid #8a1bd6;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 37px;
+    box-shadow: 4px 4px 9px rgba(0, 0, 0, 0.5),
+    3px 3px 6px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(203, 165, 248, 0.5),
+    inset 0 2px 6px rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+}
+.OpenPanel-btn:active{
+    transform: translateY(5px);
+    box-shadow: 
+        2px 2px 5px rgba(0,0,0,0.4),
+        1px 1px 3px rgba(0,0,0,0.2),
+        0 0 10px rgba(203,165,248,0.3),
+        inset 0 1px 3px rgba(255,255,255,0.2);
+}
+.app {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease, width 0.4s ease;
+    transform-origin: left center;
+}
+.panel{
+    font-family: 'Quicksand', sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 380px;
+    height: calc(100% - 20px);
+    background: white;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+    z-index: 100;
+    overflow: auto;
+    padding: 10px;
+}
+#OpenPanelCheckbox:checked ~ .layout .panel{
+    transform: translateX(0);
+}
+#OpenPanelCheckbox:checked ~ .layout .app{
+    width: calc(100% - 400px);
+    transform: translateX(400px);
+}
+.layout{
+    display: flex;
+    height: 100%;
+    width: 100%;
+}
+.background-gallery{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.bg-card{
+    height: 200px;
+    width: 100%;
+    border: 2px solid #a8a7a8;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.bg-card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.bg-card:hover{
+    transform: scale(1.02);
+    opacity: 70%;
+}
+.file-upload-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 180px;
+    width: calc(100% - 4px);
+    color: #444444;
+    border: 2px dashed #a8a7a8;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+.file-upload-img:hover{
+    background-color: rgba(147, 147, 147, 0.2);
+    transform: scale(1.02);
+}
+.music-playlist{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.playlist-columns{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+.music-card{
+    height: 200px;
+    width: 50%;
+    border: 2px solid #a8a7a8;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.music-card:hover{
+    transform: scale(1.02);
+    opacity: 70%;
+}
+.music-card h4{
+    margin: 5px 0;
+    font-size: 18px;
+}
+.music-card img{
+    height: 160px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+}
+.music-placeholder{
+    height:160px;
+    width: 100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:60px;
+    background:#eee;
+    border-radius:10px 10px 0 0;
+}
+.file-upload-music{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    width: 50%;
+    color: #444444;
+    border: 2px dashed #a8a7a8;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+.file-upload-music:hover{
+    background-color: rgba(147, 147, 147, 0.2);
+    transform: scale(1.02);
+}
+.apply-changes-btn{
+    width: 100%;
+    margin: 18px 0px 5px 0;
+    border: 2px solid #a8a7a8;
+    border-radius: 5px;
+    background-color: #ffffff;
+    padding: 7px;
+    font-size: 17px;
+    transition: all 0.3s ease;
+}
+.apply-changes-btn:hover{
+    background-color: rgba(147, 147, 147, 0.2);
+    transform: scale(1.02);
+}
+
+.selected {
+    border: 2.5px solid #7300ba;
+    transform: scale(1.025);
+}

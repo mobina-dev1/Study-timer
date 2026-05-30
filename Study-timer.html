@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="Study-timer.css" />
+    <title>Study timer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <input type="checkbox" name="" id="OpenPanelCheckbox" hidden />
+    <div class="layout">
+      <main class="app">
+        <label for="OpenPanelCheckbox" class="OpenPanel-btn"> 🎨</label>
+        <button class="RainSoundButton">
+          <img src="Pictures/CatPawPurple.png" alt="cat paw" width="50px" />
+        </button>
+        <div class="timer" id="timer-display">
+          <h1>00:00:00</h1>
+          <div class="timer-inputs">
+            <input
+              type="number"
+              class="hours"
+              placeholder="Hour"
+              min="0"
+              max="2"
+            />
+            <span>:</span>
+            <input
+              type="number"
+              class="minutes"
+              placeholder="Min"
+              min="0"
+              max="59"
+            />
+            <span>:</span>
+            <input
+              type="number"
+              class="seconds"
+              placeholder="Sec"
+              min="0"
+              max="59"
+            />
+          </div>
+          <div class="ButtonsTimerDiv">
+            <button class="StartTimerButton">Start</button>
+            <button class="StopTimerButton">Pause</button>
+            <button class="DeleteTimerButton">Delete</button>
+          </div>
+        </div>
+        <div class="clock">
+          <h2></h2>
+          <span class="Am-Pm"></span>
+        </div>
+      </main>
+      <aside class="panel">
+        <h3>Choose a background:</h3>
+        <div class="background-gallery">
+          <div class="bg-card">
+            <img src="Pictures/PurpleBackground.png" alt="Purple background"/>
+          </div>
+          <div class="bg-card">
+            <img src="Pictures/BlueBackground.png" alt="Blue background"/>
+          </div>
+          <div class="bg-card">
+            <img src="Pictures/PinkBackground.jpg" alt="Pink background"/>
+          </div>
+          <label class="file-upload-img"
+            >+ Upload<input type="file" hidden
+          /></label>
+        </div>
+        <h3>Choose a music:</h3>
+        <div class="music-playlist">
+          <div class="playlist-columns">
+            <div class="music-card" data-audio="Musics/Rain.mp3">
+              <img src="Pictures/Rain.jpg" alt="rain" />
+              <h4>Rain</h4>
+            </div>
+            <div class="music-card" data-audio="Musics/Jungle.mp3">
+              <img
+                src="Pictures/Jungle.jpg"
+                alt="jungle"
+              />
+              <h4>Jungle</h4>
+            </div>
+          </div>
+          <div class="playlist-columns">
+            <div class="music-card" data-audio="Musics/Classical-Piano.mp3">
+              <img src="Pictures/Piano.jpg" alt="piano" />
+              <h4>Piano</h4>
+            </div>
+            <label class="file-upload-music"
+              >+ Upload<input type="file" hidden
+            /></label>
+          </div>
+        </div>
+        <button class="apply-changes-btn">Apply changes</button>
+      </aside>
+    </div>
+    <canvas id="canvasColor" style="display: none;"></canvas>
+    <script src="Study-timer.js"></script>
+  </body>
+</html>
